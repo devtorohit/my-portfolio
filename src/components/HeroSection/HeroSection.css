@@ -1,0 +1,76 @@
+/* Fits neatly below your 90px header */
+.home-wrapper {
+    height: calc(100vh - 90px);
+    width: 100%;
+    padding: 40px 24px 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    justify-content: space-between;
+    gap: 48px;
+}
+
+/* --- Section 1: Intro Text --- */
+.hero-intro {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.intro-text-lg {
+    font-size: clamp(1.35rem, 3.2vw, 3rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: #111111;
+    font-style: italic;
+    text-align: center;
+}
+
+.intro-text-md {
+    font-size: clamp(1.05rem, 2.5vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.35;
+    color: #111111;
+    font-style: italic;
+    text-align: center;
+}
+
+.intro-text-sm {
+    font-size: clamp(0.95rem, 2.5vw, 1.8rem);
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.intro-text-sm>.green {
+    color: #00ed64;
+    font-size: 2.5vw;
+}
+
+.intro-text-sm>.yellow {
+    color: #F0DB4F;
+    font-size: 2.5vw;
+}
+
+.intro-text-sm>.blue {
+    color: #61DBFB;
+    font-size: 2.5vw;
+}
+
+.intro-text-sm>.dark-green {
+    color: #68A063;
+    font-size: 2.5vw;
+}
+
+.intro-text-sm .end-text {
+    font-size: 2.5vw;
+    font-style: italic;
+    color: #0B1215;
+    margin-left: 10px;
+}
+@media (max-height: 620px) {
+  .home-wrapper {
+    min-height: auto;
+    justify-content: flex-start;
+  }
+}

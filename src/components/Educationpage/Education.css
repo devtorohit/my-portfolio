@@ -1,0 +1,155 @@
+.edu-page {
+  width: 100%;
+  min-height: calc(100dvh - 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 28px;
+  overflow-x: clip;
+}
+
+.edu-grid {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 48px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  margin-top: 30px;
+}
+
+/* Left headline */
+.edu-title {
+  margin: 0;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #111111;
+}
+
+.edu-desc {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.65;
+  color: #555555;
+}
+
+/* Right timeline */
+.edu-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.edu-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  opacity: 0.35;
+  transform: translateX(0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.edu-item.is-active {
+  opacity: 1;
+  transform: translateX(8px);
+}
+
+.edu-content {
+  border-left: 2px solid #e5e7eb;
+  padding-left: 18px;
+  transition: border-color 0.65s ease;
+}
+
+.edu-item.is-active .edu-content {
+  border-left-color: #111111;
+}
+
+.edu-year {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #666666;
+  text-align: right;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+
+.edu-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #777777;
+  margin-bottom: 4px;
+}
+
+.edu-item-title {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  font-weight: 600;
+  color: #111111;
+}
+
+/* Bottom college image */
+.edu-campus {
+  width: 100%;
+  max-width: 1200px;
+  height: 40vh;
+  margin: 0 auto;
+  margin-top: 20px;
+}
+
+.edu-campus-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Tablet & mobile */
+@media (max-width: 780px) {
+  .edu-page {
+    min-height: auto;
+    padding-top: 24px;
+  }
+
+  .edu-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .edu-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    opacity: 1;
+  }
+
+  .edu-year {
+    text-align: left;
+    padding-top: 0;
+  }
+
+  .edu-content {
+    padding-left: 14px;
+  }
+
+  .edu-campus {
+    padding: 0;
+  }
+
+  .edu-campus-img {
+    height: 180px;
+    border-radius: 0;
+  }
+}

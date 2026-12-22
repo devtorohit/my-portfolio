@@ -1,0 +1,140 @@
+.deck-section {
+  width: 100%;
+  padding-top: 48px;
+  overflow: visible;    
+  margin-top: auto;
+}
+
+.deck-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translateY(0);
+}
+
+.deck-card {
+    position: relative;
+    flex-shrink: 0;
+    width: 235px;
+    height: 315px;
+    border: 0;
+    border-radius: 22px;
+    padding: 22px 20px;
+    background-color: var(--card-bg);
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    text-decoration: none;
+    margin-left: -14px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.1);
+    transform: rotate(var(--tilt)) translateY(var(--offset-y, 0px));
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+    z-index: 1;
+}
+
+.deck-card:hover,
+.deck-card:focus-visible {
+    z-index: 10;
+    transform: rotate(0deg) translateY(-28px) scale(1.03);
+    box-shadow: 0 24px 44px rgba(17, 17, 17, 0.2);
+    outline: none;
+}
+
+.deck-card:active {
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.14); /* Keeps the color clean on click */
+}
+
+/* --- Left & Right Blank Cards --- */
+.deck-card--blank {
+    background-color: #e6ecf5;
+    box-shadow: none;
+    cursor: default;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blank-left {
+    margin-left: 0;
+    margin-right: -14px;
+    transform: rotate(-18deg) translateY(68px);
+}
+
+.blank-right {
+    margin-left: -14px;
+    transform: rotate(18deg) translateY(68px);
+}
+
+/* --- Card Content --- */
+.deck-card-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+.deck-title {
+    font-size: 1.05rem;
+}
+
+.deck-num {
+    font-size: 1rem;
+    opacity: 0.92;
+}
+
+.card-svg {
+    width: 126px;
+    height: 126px;
+    align-self: center;
+}
+
+.deck-code {
+    font-size: 0.78rem;
+    opacity: 0.85;
+    align-self: center;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 900px) {
+  .deck-card {
+    --card-w: clamp(150px, 24vw, 195px);
+  }
+}
+
+@media (max-width: 640px) {
+  .deck-section {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 28px 16px 12px;
+    scrollbar-width: none;
+  }
+
+  .deck-section::-webkit-scrollbar {
+    display: none;
+  }
+
+  .deck-card--blank {
+    display: none;
+  }
+
+ .deck-row {
+    justify-content: flex-start;
+    width: max-content;
+    padding: 0 16px 16px;
+  }
+
+  .deck-card {
+    --card-w: 170px;
+    --card-h: 230px;
+  }
+
+  .deck-card:first-of-type {
+    margin-left: 0;
+  }
+}

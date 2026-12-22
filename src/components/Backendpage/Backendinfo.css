@@ -1,0 +1,143 @@
+.be-shell {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  color: #111111;
+  font-family: 'Nohemi', system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+.be-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vh, 48px) clamp(18px, 4vw, 48px) clamp(32px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+}
+
+.be-kicker {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #666666;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.be-title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: #111111;
+}
+
+.be-lead {
+  margin: 16px 0 0;
+  max-width: 42ch;
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+  line-height: 1.62;
+  color: #4f5359;
+}
+
+.be-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.be-github-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.be-github-capsule:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.be-capsules {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.be-capsule {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #f5f6f8;
+  border: 1px solid #e5e7eb;
+  color: #22252a;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.be-right {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.be-card {
+  padding: clamp(18px, 2.2vw, 24px);
+  border-radius: 16px;
+  border: 1px solid #e8eaee;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.be-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.be-card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+.be-card-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #4b5563;
+}
+
+@media (max-width: 920px) {
+  .be-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .be-right {
+    grid-template-columns: 1fr;
+  }
+}
