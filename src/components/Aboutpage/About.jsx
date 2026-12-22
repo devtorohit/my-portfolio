@@ -22,17 +22,15 @@ const About = () => {
           </h1>
 
           <p className="about-bio">
-            I&apos;m Rohit, a Full Stack Developer with a 1.5-year diploma and
-            BCA background. I focus on clean React interfaces, predictable state,
-            and resilient backend services built from first principles.
+            I'm Rohit, a Software Engineer with a BCA background specializing in full-stack systems. I build responsive React interfaces backed by reliable APIs, distributed caching, and sound data architecture.
           </p>
 
-          <div className="about-focus"> 
+          <div className="about-focus">
             <p className="about-focus-label">Things I&apos;m currently into</p>
 
             <ul className="about-tags" aria-label="Technical focus areas">
               {focusTags.map((tag) => (
-                <li key={tag} className="about-tag">  
+                <li key={tag} className="about-tag">
                   {tag}
                 </li>
               ))}
