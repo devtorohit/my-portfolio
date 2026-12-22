@@ -1,6 +1,6 @@
 import React from 'react'
 import SubHeader from '../SubHeader/SubHeader'
-import './BackendInfo.css';
+import './Backendinfo.css';
 
 const GITHUB_CATEGORY_REPO = 'https://github.com/devtorohit/zyla-ecommerce.git';
 const pillars = [
