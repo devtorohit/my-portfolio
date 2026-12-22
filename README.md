@@ -43,7 +43,7 @@ Make sure you have installed:
 2. Clone the Repository
 
 bash
-git clone https://github.com/devtorohit/YOUR_REPO_NAME.git
+git clone https://github.com/devtorohit/my-portfolio.git
 Use code with caution.
 
 3. Navigate to the Project
