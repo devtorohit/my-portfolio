@@ -1,12 +1,12 @@
-import React , {useRef , useState , useEffect}from 'react'
-import SubHeader from '../SubHeader/SubHeader'
+import React, { useRef, useState, useEffect } from 'react';
+import SubHeader from '../SubHeader/SubHeader';
 import catOverviewImg from '../../assets/images/categories-overview.png';
 import catCreateImg from '../../assets/images/categories-create.png';
 import catDeleteImg from '../../assets/images/categories-delete.png';
 import catEditImg from '../../assets/images/categories-edit.png';
 import audiomImg from '../../assets/images/audiom-preview.png';
-import audiomLikedImg from '../../assets/images/audiom-liked-song.png'
-import './Project.css'
+import audiomLikedImg from '../../assets/images/audiom-liked-song.png';
+import './Project.css';
 
 const projects = [
   {
@@ -38,7 +38,7 @@ const projects = [
 ];
 
 const Project = () => {
- const viewportRef = useRef(null);
+  const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const rafRef = useRef(null);
 
@@ -56,7 +56,10 @@ const Project = () => {
 
   const getMaxOffset = () => {
     if (!viewportRef.current || !trackRef.current) return 0;
-    return Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth);
+    return Math.max(
+      0,
+      trackRef.current.scrollWidth - viewportRef.current.clientWidth
+    );
   };
 
   useEffect(() => {
@@ -69,7 +72,7 @@ const Project = () => {
         s.velocity *= 0.9;
       }
 
-      // Clamp between 0 and maxOffset (no scrolling past either end)
+      // Clamp between -maxOffset and 0 (no scrolling past either end)
       s.targetX = Math.max(-maxOffset, Math.min(0, s.targetX));
       s.currentX += (s.targetX - s.currentX) * 0.14;
 
@@ -84,6 +87,26 @@ const Project = () => {
     return () => cancelAnimationFrame(rafRef.current);
   }, []);
 
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const handleWheel = (e) => {
+      const maxOffset = getMaxOffset();
+      const delta =
+        Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+
+      if (maxOffset > 0 && e.cancelable) {
+        e.preventDefault();
+      }
+
+      state.current.targetX -= delta * 1.1;
+    };
+
+    viewport.addEventListener('wheel', handleWheel, { passive: false });
+    return () => viewport.removeEventListener('wheel', handleWheel);
+  }, []);
+
   const onPointerDown = (e) => {
     const s = state.current;
     s.dragging = true;
@@ -92,7 +115,7 @@ const Project = () => {
     s.startOffset = s.targetX;
     s.velocity = 0;
     setIsDragging(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
   };
 
   const onPointerMove = (e) => {
@@ -105,22 +128,16 @@ const Project = () => {
   };
 
   const stopDrag = (e) => {
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
     state.current.dragging = false;
     setIsDragging(false);
   };
 
-  const onWheel = (e) => {
-    e.preventDefault();
-    const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    state.current.targetX -= delta * 1.1;
-  };
-
   return (
     <div className="proj-shell">
-     <SubHeader/>
+      <SubHeader />
       <main
         ref={viewportRef}
         className={isDragging ? 'proj-viewport is-dragging' : 'proj-viewport'}
@@ -128,7 +145,6 @@ const Project = () => {
         onPointerMove={onPointerMove}
         onPointerUp={stopDrag}
         onPointerCancel={stopDrag}
-        onWheel={onWheel}
         aria-label="Projects horizontal showcase"
       >
         <div ref={trackRef} className="proj-master-track">
@@ -167,6 +183,6 @@ const Project = () => {
       </main>
     </div>
   );
-}
+};
 
-export default Project
+export default Project;
