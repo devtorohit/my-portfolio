@@ -24,15 +24,7 @@ Backend & Systems (Featured Work)
 Tools
 	Git, GitHub, Docker, Postman
 
-🛠️ Tech StackExport to Sheets
-
-📁 Project Structure
-
-Show Code
-Download diagram SVG
-
 ⚙️ Installation & Setup
-
 
 1. Prerequisites
 
